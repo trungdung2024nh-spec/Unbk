@@ -1,0 +1,1243 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành trình lịch sử cách mạng Việt Nam</title>
+
+<style>
+:root {
+    --bg: #e7eae6;
+    --surface: #f5f4ed;
+    --green: #718779;
+    --dark: #35443b;
+    --border: #cbd4cc;
+    --muted: #78867d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* MENU BA CHẤM */
+
+.menu-button {
+    position: fixed;
+    top: 17px;
+    left: 17px;
+    z-index: 1000;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    background: rgba(245,244,237,.94);
+    color: var(--dark);
+    font-size: 25px;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -290px;
+    width: 270px;
+    height: 100vh;
+    z-index: 999;
+    padding: 85px 20px 25px;
+    background: var(--surface);
+    box-shadow: 5px 0 25px #0002;
+    transition: .35s ease;
+}
+
+.side-menu.active { left: 0; }
+
+.side-menu h3 {
+    margin-bottom: 25px;
+    font-size: 19px;
+}
+
+.side-menu button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #e9eee9;
+    color: var(--dark);
+    font-size: 15px;
+    transition: .25s;
+}
+
+.side-menu button:hover {
+    background: #d8e2d9;
+    transform: translateX(5px);
+}
+
+.menu-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    background: #0005;
+}
+
+.menu-overlay.active { display: block; }
+
+/* TRANG */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    animation: pageIn .5s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes pageIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO - NỀN TRÀN TOÀN BỘ */
+
+.hero {
+    min-height: 570px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 25px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(25,38,31,.55), rgba(25,38,31,.62)),
+        url("nen-lich-su.jpg") center/cover no-repeat;
+    color: white;
+}
+
+.hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero .small-title {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    color: #e1e8df;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 53px);
+    line-height: 1.35;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 680px;
+    margin: auto;
+    color: #edf0eb;
+}
+
+.hero-line {
+    width: 75px;
+    height: 2px;
+    background: #c8d6ca;
+    margin: 30px auto;
+}
+
+/* NỘI DUNG */
+
+.container {
+    width: min(1100px, 92%);
+    margin: auto;
+}
+
+.section { padding: 65px 0; }
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 500;
+}
+
+.section-heading p {
+    margin-top: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* GIỚI THIỆU */
+
+.intro-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.intro-box img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.intro-text {
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.intro-text h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.intro-text p { margin-bottom: 13px; }
+
+/* GIA ĐÌNH */
+
+.family-section { background: #dfe5df; }
+
+.family-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.family-item {
+    padding: 22px;
+    background: var(--surface);
+    border-left: 4px solid var(--green);
+    line-height: 1.7;
+}
+
+.family-item h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 8px;
+    font-size: 19px;
+}
+
+/* TIMELINE */
+
+.timeline-section {
+    padding: 75px 0 90px;
+    overflow: hidden;
+}
+
+.timeline-intro {
+    text-align: center;
+    margin: 0 auto 45px;
+    max-width: 650px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.timeline-canvas {
+    width: 100%;
+    max-width: 850px;
+    height: 590px;
+    margin: auto;
+    position: relative;
+    transform-origin: center center;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1);
+}
+
+.timeline-canvas.zoomed {
+    transform: scale(1.65);
+}
+
+.timeline-path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.timeline-path path {
+    fill: none;
+    stroke: #91a397;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 8 9;
+}
+
+.timeline-dot {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    transform: translate(-50%,-50%);
+    border: 4px solid #f5f4ed;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px #35443b35;
+    z-index: 3;
+    transition: .4s;
+}
+
+.timeline-dot:hover {
+    transform: translate(-50%,-50%) scale(1.2);
+    background: #526b5c;
+}
+
+.timeline-dot.selected {
+    background: #354f40;
+    box-shadow: 0 0 0 12px #71877935;
+    transform: translate(-50%,-50%) scale(1.25);
+}
+
+.timeline-label {
+    position: absolute;
+    width: 190px;
+    line-height: 1.5;
+    z-index: 2;
+    transition: .4s;
+}
+
+.timeline-label strong {
+    display: block;
+    color: var(--green);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.timeline-label span {
+    font-family: Georgia, serif;
+    font-size: 17px;
+}
+
+.timeline-label small {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.timeline-label.right { text-align: left; }
+
+.timeline-label.left {
+    text-align: right;
+    transform: translateX(-100%);
+}
+
+.timeline-canvas.zoomed .timeline-dot:not(.selected),
+.timeline-canvas.zoomed .timeline-label {
+    opacity: .15;
+}
+
+.dot-1 { left: 20.3%; top: 6.4%; }
+.dot-2 { left: 76.5%; top: 23%; }
+.dot-3 { left: 45.3%; top: 50%; }
+.dot-4 { left: 70.3%; top: 76.9%; }
+
+.label-1 { left: 27%; top: 1%; }
+.label-2 { left: 68%; top: 30%; }
+.label-3 { left: 39%; top: 57%; }
+.label-4 { left: 63%; top: 84%; }
+
+/* KHUNG CHI TIẾT */
+
+.detail-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    background: rgba(29,39,32,.94);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .45s, visibility .45s;
+}
+
+.detail-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.detail-header {
+    height: 30%;
+    min-height: 170px;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px 55px 20px;
+    color: white;
+    background: #52685a;
+}
+
+.detail-header .period {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #dce6dc;
+    margin-bottom: 13px;
+}
+
+.detail-header h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 4vw, 34px);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.detail-header p {
+    font-size: 13px;
+    margin-top: 10px;
+    color: #e2e9e2;
+}
+
+.close-detail {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #ffffff70;
+    border-radius: 50%;
+    color: white;
+    background: #ffffff18;
+    font-size: 25px;
+}
+
+.detail-content {
+    height: 70%;
+    overflow-y: auto;
+    padding: 25px 20px 35px;
+    background: var(--surface);
+}
+
+/* HIỆU ỨNG NỘI DUNG */
+
+.detail-inner {
+    max-width: 850px;
+    margin: auto;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .35s ease, transform .35s ease;
+}
+
+.detail-inner.content-leaving {
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+.detail-inner.content-entering {
+    animation: contentEnter .65s ease both;
+}
+
+@keyframes contentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-image {
+    width: 100%;
+    max-height: 370px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+.image-caption {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.detail-text {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.detail-text p { margin-bottom: 17px; }
+
+.detail-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.detail-navigation button {
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: #e5ebe5;
+    color: var(--dark);
+    transition: .25s;
+}
+
+.detail-navigation button:hover {
+    background: #d5e0d6;
+    transform: translateY(-2px);
+}
+
+.detail-navigation button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* ND2,3,4 */
+
+.subpage-hero {
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 70px 20px;
+    text-align: center;
+    color: white;
+    background:
+        linear-gradient(#35443b99,#35443bcc),
+        url("nen-lich-su.jpg") center/cover;
+}
+
+.subpage-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 500;
+}
+
+.placeholder-content {
+    min-height: 450px;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.placeholder-content p {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+/* TƯ LIỆU CUỐI TRANG */
+
+.references {
+    padding: 55px 0;
+    background: #dce3dc;
+}
+
+.references h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.references ul {
+    padding-left: 22px;
+    line-height: 2;
+    font-size: 14px;
+}
+
+footer {
+    padding: 25px;
+    background: #35443b;
+    color: #e6ebe5;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 540px;
+        padding: 90px 22px;
+    }
+
+    .intro-box { grid-template-columns: 1fr; }
+    .intro-box img { height: 240px; }
+    .family-grid { grid-template-columns: 1fr; }
+
+    .timeline-canvas { height: 510px; }
+
+    .timeline-dot {
+        width: 42px;
+        height: 42px;
+    }
+
+    .timeline-label { width: 135px; }
+    .timeline-label strong { font-size: 14px; }
+    .timeline-label span { font-size: 14px; }
+    .timeline-label small { font-size: 10px; }
+
+    .label-1 { left: 29%; top: 0; }
+    .label-2 { left: 66%; top: 31%; }
+    .label-3 { left: 38%; top: 57%; }
+    .label-4 { left: 62%; top: 84%; }
+
+    .detail-header { padding: 35px 45px 15px; }
+    .detail-header .period { font-size: 11px; }
+
+    .detail-header p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .detail-content { padding: 18px 15px 30px; }
+
+    .detail-image { max-height: 240px; }
+
+    .detail-navigation button {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<button class="menu-button" onclick="toggleMenu()">⋮</button>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<aside class="side-menu" id="sideMenu">
+    <h3>Danh mục nội dung</h3>
+    <button onclick="showPage('nd1')">ND 1 · Thời niên thiếu</button>
+    <button onclick="showPage('nd2')">ND 2 · Hành trình tìm đường</button>
+    <button onclick="showPage('nd3')">ND 3 · Cách mạng Việt Nam</button>
+    <button onclick="showPage('nd4')">ND 4 · Dấu ấn lịch sử</button>
+</aside>
+
+<!-- ND1 -->
+
+<main class="page active" id="nd1">
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="small-title">Hành trình lịch sử</div>
+
+            <h1>
+                Hành trình tìm hiểu lịch sử cách mạng Việt Nam
+                qua dấu ấn Chủ tịch Hồ Chí Minh
+            </h1>
+
+            <div class="hero-line"></div>
+
+            <p>
+                Cùng nhìn lại những chặng đường quan trọng trong cuộc đời,
+                sự nghiệp và hành trình cách mạng của Chủ tịch Hồ Chí Minh.
+            </p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <span>GIỚI THIỆU</span>
+                <h2>Thông tin sơ lược về Chủ tịch Hồ Chí Minh</h2>
+            </div>
+
+            <div class="intro-box">
+                <img src="anh-que-huong.jpg" alt="Quê hương Chủ tịch Hồ Chí Minh">
+
+                <div class="intro-text">
+                    <h3>Chủ tịch Hồ Chí Minh</h3>
+
+                    <p>
+                        Chủ tịch Hồ Chí Minh sinh ngày 19/5/1890 với tên khai sinh
+                        Nguyễn Sinh Cung tại làng Hoàng Trù (quê ngoại), nay thuộc
+                        xã Kim Liên, huyện Nam Đàn, tỉnh Nghệ An.
+                    </p>
+
+                    <p>
+                        Người mất ngày 02/9/1969 tại Hà Nội.
+                        Cuộc đời và sự nghiệp của Người gắn liền với
+                        hành trình đấu tranh giành độc lập cho dân tộc Việt Nam.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section family-section">
+        <div class="container">
+            <div class="section-heading">
+                <span>GIA ĐÌNH VÀ QUÊ HƯƠNG</span>
+                <h2>Nơi nuôi dưỡng nhân cách và chí hướng</h2>
+            </div>
+
+            <div class="family-grid">
+                <div class="family-item">
+                    <h3>Thân phụ – Nguyễn Sinh Sắc</h3>
+                    <p>
+                        (1862–1929), là một nhà nho yêu nước, có tư tưởng
+                        tiến bộ và lối sống thanh liêm. Năm 1901, ông đỗ Phó bảng.
+                    </p>
+                </div>
+
+                <div class="family-item">
+                    <h3>Thân mẫu – Hoàng Thị Loan</h3>
+                    <p>
+                        (1868–1901), là người phụ nữ cần cù, nhân hậu,
+                        làm ruộng và dệt vải để chăm lo cho gia đình.
+                    </p>
+                </div>
+
+                <div class="family-item">
+                    <h3>Chị gái – Nguyễn Thị Thanh</h3>
+                    <p>
+                        Là người chị trong gia đình, sớm chịu ảnh hưởng
+                        từ truyền thống yêu nước của quê hương.
+                    </p>
+                </div>
+
+                <div class="family-item">
+                    <h3>Anh trai – Nguyễn Sinh Khiêm</h3>
+                    <p>
+                        Còn gọi là Nguyễn Tất Đạt, là người anh của
+                        Nguyễn Sinh Cung.
+                    </p>
+                </div>
+
+                <div class="family-item">
+                    <h3>Em trai – Nguyễn Sinh Nhuận</h3>
+                    <p>
+                        Còn gọi là bé Xin, mất khi còn nhỏ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>DÒNG THỜI GIAN</span>
+                <h2>Những dấu mốc đầu đời</h2>
+            </div>
+
+            <p class="timeline-intro">
+                Bốn chặng đường quan trọng trong thời niên thiếu
+                và quá trình hình thành chí hướng của Nguyễn Tất Thành.
+                Hãy chọn từng dấu mốc để khám phá nội dung.
+            </p>
+
+            <div class="timeline-canvas" id="timelineCanvas">
+
+                <svg class="timeline-path" viewBox="0 0 850 590"
+                     preserveAspectRatio="none">
+                    <path d="
+                        M 173 38
+                        C 300 45, 520 70, 650 135
+                        C 790 205, 700 250, 520 295
+                        C 300 350, 260 390, 385 450
+                        C 500 510, 590 510, 597 540
+                    "/>
+                </svg>
+
+                <button class="timeline-dot dot-1"
+                        onclick="openMilestone(0)">1</button>
+
+                <div class="timeline-label label-1 right">
+                    <strong>1890 – 1901</strong>
+                    <span>Tại quê nhà và vào Huế lần thứ nhất</span>
+                    <small>Khơi nguồn lòng yêu nước</small>
+                </div>
+
+                <button class="timeline-dot dot-2"
+                        onclick="openMilestone(1)">2</button>
+
+                <div class="timeline-label label-2 right">
+                    <strong>1901 – 1906</strong>
+                    <span>Trở về Nghệ An</span>
+                    <small>Đổi tên Nguyễn Tất Thành</small>
+                </div>
+
+                <button class="timeline-dot dot-3"
+                        onclick="openMilestone(2)">3</button>
+
+                <div class="timeline-label label-3 left">
+                    <strong>1906 – 1909</strong>
+                    <span>Vào Huế lần thứ hai</span>
+                    <small>Chuyển biến nhận thức</small>
+                </div>
+
+                <button class="timeline-dot dot-4"
+                        onclick="openMilestone(3)">4</button>
+
+                <div class="timeline-label label-4 right">
+                    <strong>1909 – 1910</strong>
+                    <span>Hành trình về phương Nam</span>
+                    <small>Chuẩn bị bước ngoặt lịch sử</small>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ND2 -->
+
+<section class="page" id="nd2">
+    <div class="subpage-hero">
+        <h1>ND 2 · Hành trình tìm đường cứu nước</h1>
+    </div>
+    <div class="placeholder-content">
+        <h2>Nội dung 2</h2>
+        <p>Phần nội dung này sẽ được bổ sung sau.</p>
+    </div>
+</section>
+
+<!-- ND3 -->
+
+<section class="page" id="nd3">
+    <div class="subpage-hero">
+        <h1>ND 3 · Hành trình cách mạng Việt Nam</h1>
+    </div>
+    <div class="placeholder-content">
+        <h2>Nội dung 3</h2>
+        <p>Phần nội dung này sẽ được bổ sung sau.</p>
+    </div>
+</section>
+
+<!-- ND4 -->
+
+<section class="page" id="nd4">
+    <div class="subpage-hero">
+        <h1>ND 4 · Dấu ấn lịch sử</h1>
+    </div>
+    <div class="placeholder-content">
+        <h2>Nội dung 4</h2>
+        <p>Phần nội dung này sẽ được bổ sung sau.</p>
+    </div>
+</section>
+
+<!-- TƯ LIỆU THAM KHẢO CUỐI TRANG -->
+
+<section class="references" id="references">
+    <div class="container">
+        <h2>Tư liệu tham khảo</h2>
+        <ul>
+            <li>Sách giáo khoa Lịch sử 12 – Bộ sách Kết nối tri thức với cuộc sống.</li>
+            <li>Tư liệu về cuộc đời và sự nghiệp Chủ tịch Hồ Chí Minh.</li>
+            <li>Khu di tích Kim Liên, Nam Đàn, Nghệ An.</li>
+            <li>Các tài liệu lịch sử có liên quan.</li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    HÀNH TRÌNH TÌM HIỂU LỊCH SỬ CÁCH MẠNG VIỆT NAM
+    <br>
+    Qua dấu ấn Chủ tịch Hồ Chí Minh
+</footer>
+
+<!-- KHUNG CHI TIẾT MỐC -->
+
+<div class="detail-overlay" id="detailOverlay">
+
+    <div class="detail-header">
+        <button class="close-detail" onclick="closeMilestone()">×</button>
+        <div class="period" id="detailPeriod"></div>
+        <h2 id="detailTitle"></h2>
+        <p id="detailTheme"></p>
+    </div>
+
+    <div class="detail-content">
+        <div class="detail-inner" id="detailInner">
+            <img class="detail-image" id="detailImage" src="" alt="">
+            <div class="image-caption" id="detailCaption"></div>
+            <div class="detail-text" id="detailText"></div>
+
+            <div class="detail-navigation">
+                <button id="prevButton" onclick="changeMilestone(-1)">
+                    ← Mốc trước
+                </button>
+
+                <button id="nextButton" onclick="changeMilestone(1)">
+                    Mốc tiếp theo →
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* CHUYỂN TRANG */
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    toggleMenu(true);
+    closeMilestone();
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* MENU */
+
+function toggleMenu(forceClose = false) {
+    const menu = document.getElementById("sideMenu");
+    const overlay = document.getElementById("menuOverlay");
+
+    if (forceClose) {
+        menu.classList.remove("active");
+        overlay.classList.remove("active");
+        return;
+    }
+
+    menu.classList.toggle("active");
+    overlay.classList.toggle("active");
+}
+
+/* DỮ LIỆU 4 MỐC */
+
+const milestones = [
+
+{
+    period: "1890 – 1901",
+    title: "Tại quê nhà và vào Huế lần thứ nhất",
+    theme: "Khơi nguồn lòng yêu nước và sự thấu hiểu nỗi đau mất nước.",
+    image: "moc-1.jpg",
+    caption: "Hình ảnh minh họa về quê hương và tuổi thơ của Nguyễn Sinh Cung.",
+    content: `
+        <p>
+            Trước năm 5 tuổi, Nguyễn Sinh Cung sống tại Nghệ An.
+            Những câu chuyện gia đình, chuyện lịch sử, lời ru và
+            làn điệu dân ca đã góp phần nuôi dưỡng tình yêu quê hương,
+            lòng tự hào dân tộc trong Người.
+        </p>
+
+        <p>
+            Năm 1895, Người theo cha mẹ vào Huế lần thứ nhất,
+            khi thân phụ tiếp tục học tập và dự các kỳ thi.
+            Tại đây, Người có điều kiện chứng kiến sự bất bình đẳng
+            trong xã hội và cuộc sống khó khăn của người lao động
+            dưới chế độ thực dân, phong kiến.
+        </p>
+
+        <p>
+            Những điều mắt thấy, tai nghe đã góp phần hình thành
+            sự quan tâm của Người đối với vận mệnh đất nước
+            và nỗi đau mất quyền tự chủ của dân tộc.
+        </p>
+
+        <p>
+            Đầu năm 1901, mẹ và em trai Nguyễn Sinh Nhuận qua đời
+            tại Huế. Biến cố gia đình đã để lại dấu ấn sâu sắc,
+            góp phần hun đúc nghị lực và lòng cảm thông của Người.
+        </p>
+    `
+},
+
+{
+    period: "1901 – 1906",
+    title: "Trở về Nghệ An và đổi tên Nguyễn Tất Thành",
+    theme: "Hun đúc chí lớn qua truyền thống và thời cuộc.",
+    image: "moc-2.jpg",
+    caption: "Hình ảnh quê hương Làng Sen, Nam Đàn, Nghệ An.",
+    content: `
+        <p>
+            Sau khi thân phụ đỗ Phó bảng, gia đình trở về quê nội
+            tại làng Sen, Kim Liên, Nam Đàn, Nghệ An.
+        </p>
+
+        <p>
+            Trong giai đoạn này, Người được đặt tên Nguyễn Tất Thành
+            và bắt đầu học chữ Hán với các thầy giáo trong vùng.
+        </p>
+
+        <p>
+            Qua những câu chuyện của cha và các nhà nho yêu nước,
+            trong đó có những người như Phan Bội Châu,
+            Nguyễn Tất Thành dần hiểu hơn về tình hình đất nước
+            và truyền thống đấu tranh của dân tộc.
+        </p>
+
+        <p>
+            Người cũng quan tâm đến những hạn chế và thất bại
+            của các phong trào yêu nước đương thời như Đông Du
+            và Duy Tân. Từ đó, Người bắt đầu suy nghĩ về
+            một con đường mới để giải phóng dân tộc.
+        </p>
+    `
+},
+
+{
+    period: "1906 – 1909",
+    title: "Vào Huế lần thứ hai",
+    theme: "Chuyển biến từ nhận thức sang hành động đấu tranh.",
+    image: "moc-3.jpg",
+    caption: "Hình ảnh minh họa về thời gian Nguyễn Tất Thành học tập tại Huế.",
+    content: `
+        <p>
+            Nguyễn Tất Thành theo cha vào Huế lần thứ hai,
+            theo học tại Trường Tiểu học Pháp – Việt Đông Ba,
+            sau đó là Trường Quốc học Huế.
+        </p>
+
+        <p>
+            Môi trường học tập mới giúp Người mở rộng kiến thức
+            về văn hóa, xã hội và hiểu rõ hơn về chế độ thực dân Pháp.
+        </p>
+
+        <p>
+            Những nhận thức ấy càng làm sâu sắc thêm mong muốn
+            được đi ra nước ngoài để tìm hiểu, sau đó trở về
+            giúp đỡ đồng bào mình.
+        </p>
+
+        <p>
+            Tháng 4 năm 1908, Người tham gia phong trào chống thuế
+            của nông dân ở Thừa Thiên, góp phần truyền đạt nguyện vọng
+            của người dân trước đại diện chính quyền thực dân.
+        </p>
+    `
+},
+
+{
+    period: "1909 – 1910",
+    title: "Hành trình về phương Nam",
+    theme: "Truyền lửa yêu nước và chuẩn bị cho bước ngoặt lịch sử.",
+    image: "moc-4.jpg",
+    caption: "Nhà cụ Phó bảng Nguyễn Sinh Sắc trong khu lưu niệm Chủ tịch Hồ Chí Minh tại xã Kim Liên (huyện Nam Đàn, tỉnh Nghệ An). Nguồn: SGK Lịch Sử 12 Kết Nối Tri Thức.",
+    content: `
+        <p>
+            Rời Huế, Nguyễn Tất Thành đi qua Bình Định
+            và đến dạy học tại Trường Dục Thanh, Phan Thiết
+            vào năm 1910.
+        </p>
+
+        <p>
+            Trường Dục Thanh do các nhà yêu nước thành lập,
+            chịu ảnh hưởng từ phong trào Duy Tân.
+            Đây là môi trường giáo dục gắn với tinh thần
+            đổi mới và lòng yêu nước.
+        </p>
+
+        <p>
+            Trong thời gian làm thầy giáo, Người không chỉ
+            truyền đạt kiến thức văn hóa mà còn góp phần
+            khơi dậy tinh thần yêu nước và lòng tự hào dân tộc
+            cho học trò.
+        </p>
+
+        <p>
+            Những trải nghiệm trên hành trình qua miền Trung
+            và miền Nam giúp Người hiểu thêm tình hình đất nước,
+            chuẩn bị cho bước ngoặt quan trọng: vào Sài Gòn
+            năm 1911 để tìm con đường cứu nước.
+        </p>
+    `
+}
+
+];
+
+/* BIẾN ĐIỀU KHIỂN */
+
+let currentMilestone = 0;
+let zoomTimer = null;
+let transitionTimer = null;
+let isChanging = false;
+
+/* HIỂN THỊ NỘI DUNG MỐC */
+
+function renderMilestone(index) {
+    const item = milestones[index];
+
+    document.getElementById("detailPeriod").textContent = item.period;
+    document.getElementById("detailTitle").textContent = item.title;
+    document.getElementById("detailTheme").textContent = item.theme;
+
+    const image = document.getElementById("detailImage");
+    image.src = item.image;
+    image.alt = item.title;
+
+    document.getElementById("detailCaption").textContent = item.caption;
+    document.getElementById("detailText").innerHTML = item.content;
+
+    document.querySelector(".detail-content").scrollTop = 0;
+
+    document.getElementById("prevButton").disabled = index === 0;
+    document.getElementById("nextButton").disabled =
+        index === milestones.length - 1;
+}
+
+/* CHỌN CHẤM TIMELINE */
+
+function selectDot(index) {
+    document.querySelectorAll(".timeline-dot").forEach(dot => {
+        dot.classList.remove("selected");
+    });
+
+    document.querySelectorAll(".timeline-dot")[index]
+        .classList.add("selected");
+}
+
+/* MỞ MỐC LẦN ĐẦU */
+
+function openMilestone(index) {
+    if (isChanging) return;
+
+    currentMilestone = index;
+
+    const canvas = document.getElementById("timelineCanvas");
+    const overlay = document.getElementById("detailOverlay");
+
+    selectDot(index);
+    canvas.classList.add("zoomed");
+
+    clearTimeout(zoomTimer);
+
+    zoomTimer = setTimeout(() => {
+        renderMilestone(index);
+        overlay.classList.add("active");
+    }, 750);
+}
+
+/* CHUYỂN MỐC CÓ HIỆU ỨNG */
+
+function changeMilestone(direction) {
+    if (isChanging) return;
+
+    const next = currentMilestone + direction;
+
+    if (next < 0 || next >= milestones.length) return;
+
+    isChanging = true;
+
+    const overlay = document.getElementById("detailOverlay");
+    const canvas = document.getElementById("timelineCanvas");
+    const inner = document.getElementById("detailInner");
+
+    // Bước 1: Nội dung cũ mờ và trượt xuống
+    inner.classList.remove("content-entering");
+    inner.classList.add("content-leaving");
+
+    // Bước 2: Ẩn khung nội dung
+    overlay.classList.remove("active");
+
+    transitionTimer = setTimeout(() => {
+
+        // Bước 3: Cập nhật mốc mới
+        currentMilestone = next;
+        selectDot(next);
+
+        // Bước 4: Timeline thu nhỏ
+        canvas.classList.remove("zoomed");
+
+        transitionTimer = setTimeout(() => {
+
+            // Bước 5: Cập nhật nội dung
+            renderMilestone(next);
+
+            inner.classList.remove("content-leaving");
+
+            // Bước 6: Timeline phóng to trở lại
+            canvas.classList.add("zoomed");
+
+            // Bước 7: Khung mới xuất hiện
+            requestAnimationFrame(() => {
+                inner.classList.add("content-entering");
+                overlay.classList.add("active");
+            });
+
+            transitionTimer = setTimeout(() => {
+                inner.classList.remove("content-entering");
+                isChanging = false;
+            }, 700);
+
+        }, 350);
+
+    }, 350);
+}
+
+/* ĐÓNG KHUNG */
+
+function closeMilestone() {
+    clearTimeout(zoomTimer);
+    clearTimeout(transitionTimer);
+
+    isChanging = false;
+
+    document.getElementById("detailOverlay")
+        .classList.remove("active");
+
+    document.getElementById("timelineCanvas")
+        .classList.remove("zoomed");
+
+    document.getElementById("detailInner")
+        .classList.remove("content-leaving", "content-entering");
+
+    document.querySelectorAll(".timeline-dot").forEach(dot => {
+        dot.classList.remove("selected");
+    });
+}
+
+/* PHÍM ESC */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeMilestone();
+        toggleMenu(true);
+    }
+});
+
+</script>
+
+</body>
+</html>
